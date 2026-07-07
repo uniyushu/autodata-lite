@@ -1,0 +1,40 @@
+domain: cs
+llm_provider: openai_compatible
+
+models:
+  main_agent: gpt-4.1
+  challenger: gpt-4.1
+  quality_verifier: gpt-4.1
+  weak_solver: gpt-4.1-mini
+  strong_solver: gpt-4.1
+  judge: gpt-4.1
+
+generation:
+  max_rounds: 8
+  weak_rollouts: 3
+  strong_rollouts: 3
+  temperature:
+    challenger: 0.8
+    weak_solver: 0.9
+    strong_solver: 0.5
+    judge: 0.0
+
+acceptance:
+  weak_avg_max: 0.50
+  weak_max_max: null
+  require_no_weak_zero: false
+  strong_avg_min: 0.65
+  strong_avg_max: null
+  gap_min: 0.20
+
+cost_saving:
+  run_strong_only_after_weak_gate: true
+
+quality_verifier:
+  min_rubric_items: 8
+  max_rubric_items: 20
+  reject_recall_questions: true
+  reject_context_leakage: true
+
+storage:
+  output_dir: outputs/openai

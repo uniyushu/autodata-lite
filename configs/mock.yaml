@@ -1,0 +1,40 @@
+domain: general
+llm_provider: mock
+
+models:
+  main_agent: mock-main
+  challenger: mock-challenger
+  quality_verifier: mock-verifier
+  weak_solver: mock-weak
+  strong_solver: mock-strong
+  judge: mock-judge
+
+generation:
+  max_rounds: 4
+  weak_rollouts: 3
+  strong_rollouts: 3
+  temperature:
+    challenger: 0.8
+    weak_solver: 0.9
+    strong_solver: 0.3
+    judge: 0.0
+
+acceptance:
+  weak_avg_max: 0.50
+  weak_max_max: null
+  require_no_weak_zero: false
+  strong_avg_min: 0.65
+  strong_avg_max: null
+  gap_min: 0.20
+
+cost_saving:
+  run_strong_only_after_weak_gate: false
+
+quality_verifier:
+  min_rubric_items: 3
+  max_rubric_items: 8
+  reject_recall_questions: true
+  reject_context_leakage: true
+
+storage:
+  output_dir: outputs/mock
